@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>감염관리학회 2026 학술대회 노트</title>
+<style>
+:root {
+  --primary: #1e40af;
+  --day1: #2563eb;
+  --day2: #059669;
+  --warn: #dc2626;
+  --insight: #d97706;
+  --theme: #7c3aed;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --sw: 260px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+
+/* ── Header ── */
+.hdr {
+  position: fixed; top: 0; left: 0; right: 0; height: 52px;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px; z-index: 200;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.hdr-title { font-size: 14px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.hdr-date { font-size: 11px; opacity: .65; flex-shrink: 0; }
+.hdr-search {
+  flex: 1; max-width: 300px; margin-left: auto;
+  position: relative; display: flex; align-items: center;
+}
+.hdr-search input {
+  width: 100%; padding: 5px 32px 5px 12px;
+  border-radius: 20px; border: none;
+  background: rgba(255,255,255,.2); color: #fff;
+  font-size: 13px; outline: none;
+}
+.hdr-search input::placeholder { color: rgba(255,255,255,.55); }
+.hdr-search input:focus { background: rgba(255,255,255,.3); }
+.search-cnt { font-size: 11px; opacity: .7; flex-shrink: 0; min-width: 40px; text-align: right; }
+.ham { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; flex-shrink: 0; }
+
+/* ── Layout ── */
+.layout { display: flex; margin-top: 52px; }
+
+/* ── Sidebar ── */
+.sb {
+  width: var(--sw); flex-shrink: 0;
+  position: fixed; top: 52px; bottom: 0; left: 0;
+  background: #1e293b; color: #94a3b8;
+  overflow-y: auto; z-index: 100;
+  padding: 8px 0 24px;
+}
+.sb::-webkit-scrollbar { width: 3px; }
+.sb::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+.sb-day {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px 4px;
+  font-size: 10px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: #64748b;
+}
+.sb-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.d1 { background: var(--day1); } .d2 { background: var(--day2); }
+
+.sb-link {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 6px 14px 6px 24px;
+  font-size: 12px; color: #94a3b8;
+  cursor: pointer; border-left: 3px solid transparent;
+  transition: all .15s; text-decoration: none;
+  line-height: 1.35;
+}
+.sb-link:hover { color: #e2e8f0; background: rgba(255,255,255,.04); }
+.sb-link.active { color: #fff; border-left-color: #60a5fa; background: rgba(96,165,250,.12); }
+.sb-n { font-size: 10px; color: #475569; flex-shrink: 0; margin-top: 1px; }
+
+/* ── Main ── */
+.main { margin-left: var(--sw); flex: 1; padding: 20px 24px; max-width: 920px; }
+
+/* ── Theme Banner ── */
+.theme-banner {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+  color: #fff; border-radius: 12px;
+  padding: 18px 22px; margin-bottom: 22px;
+  position: relative; overflow: hidden;
+}
+.theme-banner::after {
+  content: ''; position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,.06); border-radius: 50%;
+}
+.theme-banner h2 { font-size: 11px; font-weight: 800; opacity: .75; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.theme-banner .quote { font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
+.theme-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.theme-pill { background: rgba(255,255,255,.15); border-radius: 20px; padding: 3px 10px; font-size: 11px; }
+
+/* ── Day Divider ── */
+.day-hdr {
+  display: flex; align-items: center; gap: 12px;
+  margin: 28px 0 14px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--border);
+}
+.day-badge { font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 20px; color: #fff; }
+.d1-bg { background: var(--day1); } .d2-bg { background: var(--day2); }
+.day-ttl { font-size: 16px; font-weight: 700; }
+.day-dt { font-size: 13px; color: var(--muted); margin-left: auto; }
+
+/* ── Session Card ── */
+.card {
+  background: var(--card); border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px; overflow: hidden;
+  scroll-margin-top: 64px;
+}
+.card-hdr {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 18px; cursor: pointer;
+  transition: background .15s; user-select: none;
+}
+.card-hdr:hover { background: #f8fafc; }
+.card-num {
+  font-size: 10px; font-weight: 800; color: #fff;
+  background: #94a3b8; width: 22px; height: 22px;
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.card-info { flex: 1; min-width: 0; }
+.card-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; line-height: 1.35; }
+.card-src { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 10px; font-weight: 700; padding: 2px 7px;
+  border-radius: 10px; letter-spacing: .02em;
+}
+.t-epi { background: #dbeafe; color: #1d4ed8; }
+.t-gl { background: #dcfce7; color: #166534; }
+.t-org { background: #fef3c7; color: #92400e; }
+.t-amr { background: #fee2e2; color: #991b1b; }
+.t-env { background: #e0f2fe; color: #0c4a6e; }
+.t-inj { background: #f3e8ff; color: #6b21a8; }
+.t-ste { background: #ffedd5; color: #9a3412; }
+.t-reg { background: #f1f5f9; color: #475569; }
+.t-nuc { background: #fdf4ff; color: #701a75; }
+.chev { color: var(--muted); font-size: 16px; flex-shrink: 0; transition: transform .2s; padding-top: 3px; }
+.card.open .chev { transform: rotate(180deg); }
+
+.card-body { display: none; border-top: 1px solid var(--border); }
+.card.open .card-body { display: block; }
+.card-content { padding: 18px 20px; }
+
+/* ── Content Helpers ── */
+.summary { background: #f8fafc; border-left: 3px solid var(--primary); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-bottom: 16px; font-size: 13.5px; }
+.ibox { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.ibox-lbl { font-size: 10px; font-weight: 800; color: var(--insight); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.wbox { background: #fff1f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.wbox-lbl { font-size: 10px; font-weight: 800; color: var(--warn); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.pbox { background: #f5f3ff; border-left: 3px solid var(--theme); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.pbox-lbl { font-size: 10px; font-weight: 800; color: var(--theme); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.nbox { background: #fdf4ff; border: 1px solid #e9d5ff; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.nbox-lbl { font-size: 10px; font-weight: 800; color: #7c3aed; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.fleeting-note { background: #fefce8; border: 1px dashed #fde047; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.fl-lbl { font-size: 10px; font-weight: 800; color: #854d0e; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+
+h3 { font-size: 13px; font-weight: 800; color: #0f172a; margin: 18px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--border); letter-spacing: .02em; }
+h3:first-child { margin-top: 0; }
+p { font-size: 13.5px; margin-bottom: 8px; line-height: 1.7; }
+ul, ol { padding-left: 18px; margin-bottom: 10px; }
+li { font-size: 13.5px; margin-bottom: 4px; line-height: 1.6; }
+strong { color: #0f172a; }
+code { background: #f1f5f9; border-radius: 4px; padding: 1px 5px; font-size: 12px; color: #be185d; font-family: 'Menlo','Monaco',monospace; }
+
+.tw { overflow-x: auto; margin: 10px 0; border-radius: 8px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 360px; }
+thead th { background: #f1f5f9; padding: 8px 10px; font-weight: 700; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tbody td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f8fafc; }
+
+.flow { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin: 10px 0; font-size: 12.5px; font-family: 'Menlo','Monaco',monospace; white-space: pre-wrap; line-height: 1.9; }
+mark { background: #fef08a; color: inherit; border-radius: 2px; padding: 0 1px; }
+
+.overlay { display: none; position: fixed; inset: 52px 0 0 0; background: rgba(0,0,0,.45); z-index: 99; }
+.overlay.on { display: block; }
+
+@media(max-width:768px) {
+  .ham { display: flex; align-items: center; justify-content: center; }
+  .sb { transform: translateX(-100%); transition: transform .25s; }
+  .sb.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 14px; }
+  .hdr-date { display: none; }
+  .hdr-search { max-width: 180px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <button class="ham" id="hamBtn">☰</button>
+  <div class="hdr-title">감염관리학회 2026</div>
+  <div class="hdr-date">2026.05.28–29</div>
+  <div class="hdr-search">
+    <input type="text" id="searchInput" placeholder="검색…" autocomplete="off">
+  </div>
+  <div class="search-cnt" id="searchCnt"></div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="layout">
+
+<!-- ───── Sidebar ───── -->
+<nav class="sb" id="sb">
+
+  <div class="sb-day"><span class="sb-dot d1"></span>Day 1 · 5/28</div>
+  <a class="sb-link" href="#s1-1"><span class="sb-n">01</span>소아 호흡기 바이러스 유행</a>
+  <a class="sb-link" href="#s1-2"><span class="sb-n">02</span>APSIC 환경위생 가이드라인</a>
+  <a class="sb-link" href="#s1-3"><span class="sb-n">03</span>APIC 안전주사 지침</a>
+  <a class="sb-link" href="#s1-4"><span class="sb-n">04</span>다학제 감염관리 전략</a>
+  <a class="sb-link" href="#s1-5"><span class="sb-n">05</span>환자안전문화 피드백</a>
+  <a class="sb-link" href="#s1-6"><span class="sb-n">06</span>ASP 다학제 협업</a>
+  <a class="sb-link" href="#s1-7"><span class="sb-n">07</span>멸균 및 HLD</a>
+  <a class="sb-link" href="#s1-8"><span class="sb-n">08</span>환경소독제 규제</a>
+  <a class="sb-link" href="#s1-9"><span class="sb-n">09</span>소독제 선택과 적용</a>
+  <a class="sb-link" href="#s1-10"><span class="sb-n">10</span>CPE/CRE 역학 및 감염관리</a>
+
+  <div class="sb-day" style="margin-top:10px"><span class="sb-dot d2"></span>Day 2 · 5/29</div>
+  <a class="sb-link" href="#s2-1"><span class="sb-n">01</span>MDRO 감시와 확산 차단</a>
+  <a class="sb-link" href="#s2-2"><span class="sb-n">02</span>MDRO 다학제 팀 기반 관리</a>
+  <a class="sb-link" href="#s2-3"><span class="sb-n">03</span>항균제 내성 유전자 검사</a>
+</nav>
+
+<!-- ───── Main ───── -->
+<main class="main">
+
+<!-- Cross-cutting Theme -->
+<div class="theme-banner">
+  <h2>학회 전체를 관통하는 핵심 패턴</h2>
+  <div class="quote">
+    "규정은 있으나 이행 수단이 구조적으로 없다"<br>
+    — 가이드라인이 아무리 정교해도 인프라·인력·권한·수가가 없으면 현장에서 공백은 최종 실무자에게 전가된다
+  </div>
+  <div class="theme-pills">
+    <span class="theme-pill">MIFU 공백</span>
+    <span class="theme-pill">K-BPR 승인 지연</span>
+    <span class="theme-pill">요양병원 수가 부재</span>
+    <span class="theme-pill">감염관리팀 권한 없는 책임</span>
+    <span class="theme-pill">외주팀 지시 제한</span>
+    <span class="theme-pill">제조사 검증 의무 부재</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     DAY 1
+════════════════════════════════ -->
+<div class="day-hdr">
+  <span class="day-badge d1-bg">Day 1</span>
+  <span class="day-ttl">2026년 5월 28일</span>
+  <span class="day-dt">9세션 + 야간</span>
+</div>
+
+<!-- ── Session 1-1 ── -->
+<div class="card" id="s1-1">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">1</div>
+    <div class="card-info">
+      <div class="card-title">코로나19 이후 소아 호흡기 바이러스 유행의 변화</div>
+      <div class="card-src">감염관리학회 강의</div>
+      <div class="tags">
+        <span class="tag t-epi">역학</span>
+        <span class="tag t-gl">임상지침</span>
+        <span class="tag t-env">환경위생</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">코로나19 방역 해제 이후 소아(1–6세)에서 면역 부채(Immunity Debt)로 인해 여러 호흡기 바이러스가 동시에 급증했다. SARI/ILI 이중 감시망으로 유행 규모와 중증도를 함께 추적한다.</div>
+
+    <h3>SARI / ILI 감시 체계</h3>
+    <div class="tw"><table>
+      <thead><tr><th>지표</th><th>정의</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>ILI</td><td>Influenza-Like Illness — 외래 경증</td><td>유행 규모 추정</td></tr>
+        <tr><td>SARI</td><td>발열 + 기침 + 발병 10일 내 + 입원 필요</td><td>중증도·의료 부담 측정</td></tr>
+      </tbody>
+    </table></div>
+    <p>ILI × SARI 교차 → 치명률(CFR) 계산 가능. 2009 H1N1, COVID-19 모두 SARI 급증 신호로 먼저 포착됨.</p>
+
+    <h3>면역 부채 (Immunity Debt)</h3>
+    <p>2020–2022 방역 기간 동안 일반 호흡기 바이러스 노출이 차단 → 이 시기에 태어난 아이들은 자연면역이 전혀 없는 상태로 2023년 마스크 해제를 맞음 → 1–6세 호흡기 감염 급증.</p>
+
+    <h3>바이러스별 특이사항</h3>
+    <div class="tw"><table>
+      <thead><tr><th>바이러스</th><th>핵심 포인트</th><th>감염관리</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RSV</strong></td><td>NICU·소아병동에서 클러스터 전파 속도 빠름</td><td><strong>1건만 나와도 역학조사</strong></td></tr>
+        <tr><td><strong>아데노바이러스</strong></td><td>건조 표면 수 주~수개월 생존. 혈청형 50종+. 현재 EKC 유행 중</td><td><strong>알코올 소독 효과 제한</strong> → 락스 계열 필수</td></tr>
+        <tr><td><strong>리노바이러스</strong></td><td>감기의 50% 원인</td><td>증상 호전 후 <strong>3주까지</strong> 바이러스 배출 지속</td></tr>
+        <tr><td><strong>보카바이러스</strong></td><td>2005년 발견, 혼합 감염 多</td><td>역학 과소평가 경향</td></tr>
+        <tr><td><strong>B/Yamagata</strong></td><td>2020년 3월 이후 전 세계 미검출</td><td>4가 백신 → <strong>3가로 회귀</strong></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>항인플루엔자제 3종 비교</h3>
+    <div class="tw"><table>
+      <thead><tr><th>약제</th><th>기전</th><th>투여</th><th>특이사항</th></tr></thead>
+      <tbody>
+        <tr><td>오셀타미비르 (타미플루)</td><td>Neuraminidase 억제</td><td>경구 5일</td><td>표준 치료</td></tr>
+        <tr><td>페라미플루 (라피악타)</td><td>Neuraminidase 억제</td><td>IV 1회</td><td>경구 불가·ICU 중증</td></tr>
+        <tr><td>Baloxavir (Xofluza)</td><td>Cap-dependent endonuclease 억제</td><td>경구 1회</td><td>바이러스 배출 빠른 단축. PA-I38X 내성 주의</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>감염관리 실무 포인트</h3>
+    <ul>
+      <li><strong>소아 병동 장난감:</strong> 봉제완구는 소독 불가 → 딱딱한 재질만 비치. 60℃↑ 세탁 또는 일회용 종이 장난감으로 전환</li>
+      <li><strong>손소독제 눈 노출:</strong> 즉시 흐르는 물 15분 이상 세안. 소아 병동 디스펜서는 손이 닿지 않는 높이 설치 또는 잠금장치</li>
+      <li><strong>아데노바이러스 환경 소독:</strong> 알코올 대신 락스(차아염소산나트륨) 계열 사용</li>
+    </ul>
+
+    <div class="ibox">
+      <div class="ibox-lbl">★ Insight</div>
+      면역 부채는 방역 성공의 역설 — 단기 억제 이후의 반동 유행까지 정책 설계에 포함해야 한다. 아데노바이러스처럼 치료제도 백신도 없는 병원체에서 환경 소독의 물리적 한계가 감염관리의 취약점이 됨.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-2 ── -->
+<div class="card" id="s1-2">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">2</div>
+    <div class="card-info">
+      <div class="card-title">APSIC 병원 환경위생 가이드라인 2025 Update</div>
+      <div class="card-src">APSIC Guidelines for Environmental Hygiene: Surface Cleaning, Air and Water Quality</div>
+      <div class="tags">
+        <span class="tag t-gl">임상지침</span>
+        <span class="tag t-env">환경위생</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">2013 초판 → 2024 → 2025 연속 개정. 표면 청소·공기질·수질 세 축을 다루며 코로나19 이후 실증 데이터와 신기술 반영. 가이드라인·도구가 정교해도 설계 단계부터 감염관리가 개입하고 현장에서 사람이 성실히 수행하지 않으면 무의미하다는 메시지가 전체를 관통.</div>
+
+    <h3>Hotel Clean vs Hospital Clean</h3>
+    <div class="tw"><table>
+      <thead><tr><th>구분</th><th>기준</th><th>방법</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hotel Clean</strong></td><td>육안 청결 — 얼룩·손자국·물자국 없음</td><td>세제로 유기물 물리적 제거</td></tr>
+        <tr><td><strong>Hospital Clean</strong></td><td>Hotel Clean <strong>+</strong> 소독(미생물 사멸)</td><td>청소 → 소독 순서 필수</td></tr>
+      </tbody>
+    </table></div>
+    <div class="wbox">
+      <div class="wbox-lbl">⚠ 주의</div>
+      소독제만 단독 사용 시 효과 현저히 저하. 유기물이 남으면 소독제가 중화됨. <strong>청소 → 소독</strong> 순서는 역전 불가.
+    </div>
+
+    <h3>리스크 기반 청소 우선순위</h3>
+    <div class="tw"><table>
+      <thead><tr><th>축</th><th>고위험 예시</th><th>저위험 예시</th></tr></thead>
+      <tbody>
+        <tr><td>오염 정도</td><td>수술실, 격리실</td><td>복도, 외래 대기</td></tr>
+        <tr><td>접촉 정도 (High-touch)</td><td>문손잡이, 침대 난간, 콜벨</td><td>바닥, 천장</td></tr>
+        <tr><td>위험 그룹</td><td>NICU, 혈액종양 병동</td><td>일반 내과, 외래</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>모니터링 도구 비교</h3>
+    <div class="tw"><table>
+      <thead><tr><th>도구</th><th>측정 가능</th><th>한계</th></tr></thead>
+      <tbody>
+        <tr><td>형광 마커</td><td>해당 지점을 닦았는지 여부</td><td>청소 질·소독 효과 측정 불가</td></tr>
+        <tr><td>ATP 측정기</td><td>유기물·미생물 잔존량(RLU)</td><td>균종 식별 불가</td></tr>
+        <tr><td>미생물 배양</td><td>실제 균 검출</td><td>시간·비용 큼</td></tr>
+      </tbody>
+    </table></div>
+    <p>형광 마커 + ATP 조합이 현재 가장 실용적. 결국 <strong>닦는 사람의 성실도</strong>가 모든 도구의 전제.</p>
+
+    <h3>공기질 — CO₂ 모니터링</h3>
+    <ul>
+      <li>환기시스템 <strong>6개월마다 점검, 2년마다 인증</strong></li>
+      <li>ACH 기준: 수술실 15회↑, 음압격리실 12회↑</li>
+      <li>CO₂ 1,000 ppm 이하 = 양호 / 초과 = 환기 불량 = 에어로졸 농도↑ = 공기 전파 위험↑</li>
+    </ul>
+
+    <h3>수질 — 레지오넬라 예방</h3>
+    <ul>
+      <li><strong>미사용 수관 즉시 제거</strong> — 정체된 물 = 레지오넬라 최적 서식지</li>
+      <li>냉수 20℃ 이하 / 온수 60℃ 이상 유지 (레지오넬라 증식 범위 25–45℃ 차단)</li>
+      <li><strong>수전 비말 오염 역설:</strong> 물을 세게 틀면 배수구 오염수 비말화 → 손씻기가 오히려 오염원. 해결: 배수구·낙수 지점 물리적 거리 확보 설계</li>
+      <li><strong>샅벌레 출현 = 배관 위생 불량의 생물학적 지표.</strong> 강동경희대 NICU 리모델링 중 배관 파열 → 샅벌레 출현 → 감염관리 위기</li>
+    </ul>
+
+    <h3>외주팀 및 제도 문제</h3>
+    <ul>
+      <li>외주 환경관리팀 정책은 의료기관 정책과 <strong>계약 조건으로 명시</strong> 필요 (한국 노조 결성 후 직접 지시 제한)</li>
+      <li>표면 마감재 선정: 감염관리팀 + 환경관리팀 + 산업안전팀 3부서 관여 필수</li>
+      <li><strong>공사 기안 시 감염관리실 합의</strong> 절차 필요 — 설계 초기부터 개입해야 실효성 있음</li>
+    </ul>
+
+    <div class="pbox">
+      <div class="pbox-lbl">🔁 구조적 패턴</div>
+      임원진 주도 인테리어 선정, 외주팀 지시 제한 — 감염관리팀이 실질적 권한 없이 책임만 지는 구조.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-3 ── -->
+<div class="card" id="s1-3">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">3</div>
+    <div class="card-info">
+      <div class="card-title">APIC 안전주사·수액·바이알·POCT 지침</div>
+      <div class="card-src">APIC Safe Injection, Infusion, Medication Vial, and Point-of-Care Testing Practice · 2025 Update</div>
+      <div class="tags">
+        <span class="tag t-gl">임상지침</span>
+        <span class="tag t-inj">안전주사</span>
+        <span class="tag t-nuc">핵의학 연관</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">실제 집단 감염 사고를 근거로 1환자 1주사기 1바늘 원칙을 확립. 2025년 개정에서 메디케이션 펜·PPE·웨어러블·약물 유출이 신규 항목으로 추가됐다.</div>
+
+    <h3>실제 감염 사고 사례</h3>
+    <div class="tw"><table>
+      <thead><tr><th>사례</th><th>원인</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>1회용 란셋 재사용</td><td>소독 없이 여러 환자 공유</td><td>HBV·HCV·HIV 전파</td></tr>
+        <tr><td>정맥조영제 오염 (Nevada 2008)</td><td>주사기·바이알·Power injector 재사용</td><td>HCV 집단 감염</td></tr>
+        <tr><td>개봉 알코올 용기 (콜로라도 2010)</td><td>Bacillus 포자 오염</td><td>어린이병원 집단 감염</td></tr>
+        <tr><td>인슐린 펜 공유</td><td>바늘 교체해도 카트리지 내 혈액 역류</td><td>HBV 집단 감염</td></tr>
+        <tr><td>약물 유출 (Drug Diversion)</td><td>마약성 진통제 빼돌리며 주사기 공유</td><td>HCV 수백 명 전파</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>핵심 안전 원칙</h3>
+    <ul>
+      <li><strong>1환자 1주사기 1바늘</strong> — 예외 없음</li>
+      <li>Single-dose vial 우선. 다회용 바이알 고무마개는 <strong>알코올 15초 마찰 소독 → 완전 건조</strong> 후 천자</li>
+      <li>개봉 알코올 용기 사용 금지 → <strong>일회용 알코올 패드</strong> 사용</li>
+      <li>리캡핑 절대 금지 / Safety-engineered device 사용</li>
+    </ul>
+
+    <h3>IV 조제 사용 시한 변화</h3>
+    <div class="tw"><table>
+      <thead><tr><th>구분</th><th>기존</th><th>APIC 2025</th><th>국내 현행</th></tr></thead>
+      <tbody>
+        <tr><td>IV 용액</td><td>가능한 빨리</td><td><strong>4시간</strong> (ISO 5 조제 시)</td><td>1시간</td></tr>
+        <tr><td>사전 조제 주사기</td><td>즉시 사용</td><td><strong>4시간</strong> (ISO 5 조제 시)</td><td>1시간</td></tr>
+      </tbody>
+    </table></div>
+    <p>국내는 아직 1시간 기준 → <strong>법적으로 국내 기준 준수 필요</strong>. 논란 지속 중.</p>
+
+    <h3>Drug Diversion — 신규 감염관리 항목</h3>
+    <div class="wbox">
+      <div class="wbox-lbl">⚠ 중요</div>
+      마약성 진통제(펜타닐·모르핀) 빼돌린 뒤 식염수 채우기 → 환자에게 오염된 주사기 투여 → HCV 집단 감염. 2025 APIC에서 감염관리 공식 항목으로 편입. 마약류 관리팀 + 감염관리팀 협업 체계 필요.
+    </div>
+
+    <h3>2025 신규 추가 항목</h3>
+    <ul>
+      <li><strong>메디케이션 펜:</strong> 1인 1펜 원칙 — 바늘 교체만으론 카트리지 내 혈액 역류 방지 불가</li>
+      <li><strong>웨어러블 디바이스:</strong> 조제·처치 시 제거 권고 — 손위생 효과 감소·장갑 손상 위험</li>
+      <li><strong>PPE:</strong> 별도 챕터 신설 — 의료진 보호를 환자 보호와 동등하게</li>
+    </ul>
+
+    <div class="nbox">
+      <div class="nbox-lbl">☢ 핵의학 연관</div>
+      <ul>
+        <li>핫셀 = ISO 5 환경 + 방사선 차폐 → 무균 조작 원칙 동일 적용</li>
+        <li>Tc-99m 다회용 바이알 → 매 분주마다 15초 마찰 소독 철저</li>
+        <li>Tc-99m 감마선으로 미생물 사멸 불가 — 방사선 멸균 선량(25,000–50,000 Gy)과 약 100만 배 차이</li>
+        <li>방사성 주사기 찔림 = 감염 위험 + 방사선 내부 오염 이중 위험</li>
+        <li>방사선 보호에 집중하다 감염 예방 PPE·무균술 소홀해지는 경향 주의</li>
+      </ul>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-4 ── -->
+<div class="card" id="s1-4">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">4</div>
+    <div class="card-info">
+      <div class="card-title">팀 기반 감염관리 전략 설계: 다학제 협력</div>
+      <div class="card-src">김봉영 (한양의대 감염내과)</div>
+      <div class="tags">
+        <span class="tag t-org">조직문화</span>
+        <span class="tag t-gl">임상지침</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">감염관리는 단일 부서의 잔소리가 아니라 다학제 팀이 함께 설계하는 행동변화 프로젝트다. 권한 없이 기준을 관철해야 하는 구조적 모순을 소통·데이터·행동과학으로 극복하는 전략.</div>
+
+    <h3>소통 체계 표준화</h3>
+    <div class="tw"><table>
+      <thead><tr><th>도구</th><th>용도</th><th>핵심</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SBAR</strong></td><td>사후 보고 구조</td><td>Situation → Background → Assessment → <strong>Recommendation</strong> (빠지면 결정 지연)</td></tr>
+        <tr><td><strong>Huddle</strong></td><td>사전 예방적 정보 공유</td><td>매일 5–10분, 대면. 그룹웨어는 "전달했다"는 기록만 남음 — 직접 만남이 이해·실행 보장</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>핵심 지표 세트</h3>
+    <div class="tw"><table>
+      <thead><tr><th>지표</th><th>측정 레이어</th></tr></thead>
+      <tbody>
+        <tr><td>손위생 준수율</td><td>예방 행동 (input)</td></tr>
+        <tr><td>다제내성균 발생</td><td>결과 (outcome)</td></tr>
+        <tr><td>중심정맥관 유지일수</td><td>위험 노출 기간 (exposure)</td></tr>
+      </tbody>
+    </table></div>
+    <p>세 지표를 함께 봐야 원인 추적 가능. 하나만 보면 방향을 잃는다.</p>
+
+    <h3>COM-B Framework — 행동변화 개입 진단</h3>
+    <div class="tw"><table>
+      <thead><tr><th>요소</th><th>감염관리 예시</th><th>개입 방법</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C</strong>apability</td><td>손위생 방법 모름</td><td>교육, 시뮬레이션</td></tr>
+        <tr><td><strong>O</strong>pportunity</td><td>소독제가 멀리 있음</td><td>위치 재배치, Visual Nudge</td></tr>
+        <tr><td><strong>M</strong>otivation</td><td>"별로 중요하지 않다"</td><td>사회적 증거, 경영진 라운딩</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>행동변화 기법</h3>
+    <ul>
+      <li><strong>Visual Nudge:</strong> 데이터를 보이는 곳에 게시 — 강제 없이 환경 설계로 행동 유도</li>
+      <li><strong>Small Big:</strong> "손위생 하세요" → "우리 병동은 지난달 상위 10%였습니다"</li>
+      <li><strong>사회적 증거 (치알디니):</strong> 심리적 유대 형성 → 병동 간 준수율 비교 → 행동 변화</li>
+    </ul>
+
+    <h3>사고 대응 체계</h3>
+    <ul>
+      <li><strong>RCA (Root Cause Analysis):</strong> "누가 잘못했나"가 아닌 "시스템 어디가 실패했나" 탐색</li>
+      <li><strong>Two-Challenge Rule (항공업계 도입):</strong> 안전 우려를 두 번 말해도 무시되면 해당 행위를 멈출 권한 부여 — 발언을 의무이자 권리로 제도화</li>
+      <li><strong>심리적 안전감:</strong> 팀워크 활동은 친목이 아니라 설득의 사전 투자. 말할 수 있는 환경이 먼저.</li>
+    </ul>
+
+    <div class="ibox">
+      <div class="ibox-lbl">★ 핵심 메시지</div>
+      다학제 협력 = 행동변화를 유도하는 행위. 가이드라인은 수단이고 사람의 행동 변화가 목적이다. <strong>한국 의료 현장의 최대 장벽은 지식 부족이 아니라 수직적 위계와 처벌적 문화</strong> — 도구보다 조직 문화 변화가 선행 과제.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-5 ── -->
+<div class="card" id="s1-5">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">5</div>
+    <div class="card-info">
+      <div class="card-title">환자안전문화 피드백 중심 성과 개선</div>
+      <div class="card-src">감염관리학회 강의</div>
+      <div class="tags">
+        <span class="tag t-org">조직문화</span>
+        <span class="tag t-epi">역학</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">관행의 위험성, 인간 행동 편향, 집단 규범, 피드백 실패 사례를 통해 환자안전문화를 설명. 핵심: 관행이 지금까지 안전했던 것은 운이 좋았을 뿐이며, 피드백은 위험 인식에서 시작하고 위험 인식은 심리적 안전감이 있어야 표현된다.</div>
+
+    <h3>일탈의 정상화 (Normalization of Deviance)</h3>
+    <p>위험한 관행이 반복돼도 사고가 안 나면 "이 정도는 괜찮다"는 인식이 굳어진다.</p>
+    <div class="wbox">
+      <div class="wbox-lbl">역사적 사례</div>
+      <strong>챌린저 참사(1986):</strong> O-링 결함을 여러 번 발견했지만 매번 무사히 넘어감 → 위험으로 인식하지 않음 → 폭발. 바이알 소독을 빠뜨려도 99번 감염이 안 일어나면, 100번째의 위험성을 느끼기 어렵다.
+    </div>
+
+    <h3>인간 행동 편향</h3>
+    <div class="tw"><table>
+      <thead><tr><th>편향</th><th>감염관리 적용</th></tr></thead>
+      <tbody>
+        <tr><td><strong>현재 편향</strong></td><td>손위생 15초 생략 → 지금 당장 확실한 시간 이득 vs 불확실한 미래 감염 손실. 인간 뇌는 확실한 현재 이득을 크게 평가 → COM-B에서 Motivation이 가장 바꾸기 어려운 이유</td></tr>
+        <tr><td><strong>과도한 자기확신</strong></td><td>"20년째 이렇게 해왔는데 문제없었다" → 피드백 완전 차단. 경험 많은 고위 직군일수록 강함</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>집단 규범과 프레이밍</h3>
+    <ul>
+      <li>❌ "손위생 준수율이 60%입니다" → "60%는 안 해도 되는구나" (부정적 규범이 허가로 읽힘)</li>
+      <li>✅ "대부분의 사람들은 손위생을 잘 하고 있는데..." → 소속감 압박으로 행동 유도</li>
+    </ul>
+
+    <h3>피드백 실패 사례</h3>
+    <div class="tw"><table>
+      <thead><tr><th>사례</th><th>실패 원인</th><th>교훈</th></tr></thead>
+      <tbody>
+        <tr><td><strong>탈리도마이드</strong></td><td>부작용 신호를 인지했음에도 판매 지속 — 조직 이익을 위해 피드백 차단</td><td>현재의 임상시험·약물감시(Pharmacovigilance) 체계 탄생</td></tr>
+        <tr><td><strong>테네리페 참사(1977)</strong></td><td>KLM 기장이 관제탑 허가 없이 이륙 강행, 부기장이 제동 못 걸어 583명 사망</td><td>항공업계 CRM 도입, Two-Challenge Rule 탄생</td></tr>
+        <tr><td><strong>2015 메르스</strong></td><td>응급실 과밀·다인 병실·보호자 상주·병원 간 정보 공유 부재</td><td>감염관리위원회 의사 참여 의무화·음압격리실 확충 법제화</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ibox">
+      <div class="ibox-lbl">★ 핵심 메시지</div>
+      위험은 시스템이 만들고, 피드백은 문화가 막는다. 탈리도마이드·테네리페·메르스 모두 신호는 있었다. 문제는 그 신호를 말할 수 있는 환경이 없었다는 것. <strong>환자도 안전 관찰자가 될 수 있다 — WHO 손위생 캠페인은 환자가 의료진에게 손위생 요청 권리를 포함한다.</strong>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-6 ── -->
+<div class="card" id="s1-6">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">6</div>
+    <div class="card-info">
+      <div class="card-title">ASP에서의 다학제 협업</div>
+      <div class="card-src">감염관리학회 강의</div>
+      <div class="tags">
+        <span class="tag t-amr">항균제내성</span>
+        <span class="tag t-org">조직문화</span>
+        <span class="tag t-gl">임상지침</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">항생제 적정사용 지원 프로그램(ASP)은 감염관리팀·약사·전산팀·의사·간호사의 순환 고리로 작동하는 다학제 체계. 브로드스펙트럼 항생제 증가와 카바페넴 내성 확산을 막기 위한 핵심 도구.</div>
+
+    <h3>왜 ASP가 필요한가</h3>
+    <ul>
+      <li>브로드스펙트럼 항생제 사용량 증가 → 내성균 선택압 → 더 강한 항생제 필요 → 악순환</li>
+      <li>한국: 항생제 과다사용 OECD 상위 10위권 (원인: 행위별 수가제 + 환자 인식 + 내성 문제는 다른 병원에서 터지는 외부효과)</li>
+      <li>CRE 증가로 치료 옵션 사실상 소진 → 남은 선택지: 콜리스틴(신독성 심각)·세프타지딤-아비박탐 등 극소수</li>
+    </ul>
+
+    <h3>ASP 다학제 구성</h3>
+    <div class="tw"><table>
+      <thead><tr><th>직군</th><th>역할</th><th>특이 포인트</th></tr></thead>
+      <tbody>
+        <tr><td>임상미생물·진단검사</td><td>배양 결과·내성 패턴 제공</td><td>ASP 데이터의 원천</td></tr>
+        <tr><td><strong>전담약사</strong></td><td>de-escalation 제안·중복·DDI·용량 검토</td><td><strong>ASP의 핵심</strong> — 매일 처방 리뷰·배양 결과 대조·항혐기성 중복 감지</td></tr>
+        <tr><td>의사</td><td>처방·협진</td><td>항생제 추적이 후순위로 밀리는 경향</td></tr>
+        <tr><td>간호사</td><td>투여·모니터링</td><td></td></tr>
+        <tr><td>감염관리팀</td><td>내성균 전파 감시·피드백</td><td>ASP팀과 이중 대응 필수</td></tr>
+        <tr><td><strong>전산팀</strong></td><td>EMR 잠금·팝업·대시보드 인프라</td><td><strong>ASP의 인프라</strong> — 없으면 실행 불가</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>실행 도구</h3>
+    <ul>
+      <li><strong>제한항생제 시스템:</strong> 카바페넴·반코마이신·콜리스틴 처방 시 ASP팀 승인 필요</li>
+      <li><strong>EMR 팝업 중재:</strong> 항생제 장기투여·중복·혈액배양 양성 시 자동 알림 → 즉시 협진 오더 연결 (Visual Nudge를 EMR 안에 구현)</li>
+      <li><strong>항생제 사용량 대시보드:</strong> DDD 기반 병동별·과별 실시간 시각화 — "우리 과가 카바페넴 1위"가 처방 행동 변화 유도</li>
+      <li><strong>DDI 감시:</strong> QT 연장 약물 병용 주의 (플루오로퀴놀론·아지트로마이신 + 올란자핀·리스페리돈 + 온단세트론 — 2–3개 겹치면 TdP 위험 급증)</li>
+    </ul>
+
+    <h3>각 직군별 설득 언어</h3>
+    <div class="tw"><table>
+      <thead><tr><th>대상</th><th>메시지</th></tr></thead>
+      <tbody>
+        <tr><td>경영진</td><td>ROI·비용 절감 (ASP 1달러 투자 → 수 달러 절감)</td></tr>
+        <tr><td>의료진</td><td>치료 성적 향상</td></tr>
+        <tr><td>간호부</td><td>내성균 환자 간호 부담 감소</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ibox">
+      <div class="ibox-lbl">한계</div>
+      ASP가 병원급에서만 작동해서는 한계 — 한국 항생제 과다사용의 상당 부분이 의원급 외래에서 발생. 제도·수가·환자 교육이 함께 바뀌지 않으면 병원 ASP는 전체 내성 문제의 일부만 다루는 것.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-7 ── -->
+<div class="card" id="s1-7">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">7</div>
+    <div class="card-info">
+      <div class="card-title">Multisociety Guidance for Sterilization and High-Level Disinfection</div>
+      <div class="card-src">감염관리학회 강의</div>
+      <div class="tags">
+        <span class="tag t-ste">멸균HLD</span>
+        <span class="tag t-gl">임상지침</span>
+        <span class="tag t-nuc">핵의학 연관</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">의료기기 재처리(reprocessing)의 전 과정을 MIFU 준수를 중심으로 체계화. Joint Commission이 MIFU를 순서대로 따를 것을 요구하지만, 현실에서 제조사 답변 불가 사례가 대부분 — Multisociety guidance가 공백 시 fallback 기준.</div>
+
+    <h3>재처리 표준 순서</h3>
+    <div class="tw"><table>
+      <thead><tr><th>단계</th><th>내용</th><th>핵심 원칙</th></tr></thead>
+      <tbody>
+        <tr><td>1. Point-of-use</td><td>사용 직후 오염 제거</td><td><strong>건조 방지</strong>가 전제조건. 알코올 뿌리기 금지 (단백질 고착)</td></tr>
+        <tr><td>2. Transport</td><td>OSHA 기준 밀폐 용기</td><td>생물재해 표시</td></tr>
+        <tr><td>3. Cleaning</td><td>이물질 제거</td><td>HLD/멸균의 전제 — 없으면 무효</td></tr>
+        <tr><td>4. Inspection</td><td>손상·청결도 확인</td><td></td></tr>
+        <tr><td>5. D/S</td><td>Spaulding 분류 + MIFU 기반</td><td></td></tr>
+        <tr><td>6. DPS</td><td>건조·포장·보관</td><td>재오염 방지</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Spaulding 분류</h3>
+    <div class="tw"><table>
+      <thead><tr><th>분류</th><th>접촉 부위</th><th>소독 레벨</th><th>예시</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>혈관·무균 조직</td><td>Sterilization</td><td>수술 기구</td></tr>
+        <tr><td>Semi-critical</td><td>점막·손상 피부</td><td>HLD</td><td>내시경, 경질식 프로브</td></tr>
+        <tr><td>Non-critical</td><td>건강한 피부·환경</td><td>LLD</td><td>청진기, 복부 프로브</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ibox">
+      <div class="ibox-lbl">⚠ 주의</div>
+      기기 이름이 아닌 <strong>실제 사용 방식</strong>으로 분류. 초음파 프로브: 복부(non-critical) vs. 경질식(semi-critical → HLD 필수).
+    </div>
+
+    <h3>멸균 방법 비교</h3>
+    <div class="tw"><table>
+      <thead><tr><th>방법</th><th>온도</th><th>적합 대상</th><th>특이사항</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Steam (고압증기)</strong></td><td>121–134°C</td><td>금속 기구</td><td>1순위, 가장 신뢰도 높음</td></tr>
+        <tr><td>EtO (에틸렌옥사이드)</td><td>37–55°C</td><td>열·수분 민감 기기</td><td>잔류가스 제거 필요</td></tr>
+        <tr><td>H₂O₂ Gas Plasma</td><td>~50°C</td><td>열 민감</td><td>루멘 길이·직경 제한</td></tr>
+        <tr><td>Peracetic Acid</td><td>50–56°C</td><td>즉시 사용 기기</td><td>즉시 사용 전용</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>멸균 모니터링 3단계</h3>
+    <ul>
+      <li><strong>물리적 지표:</strong> 온도·시간·압력 기록 (매 cycle)</li>
+      <li><strong>화학적 지표:</strong> Class 1–6 indicator (육안 확인)</li>
+      <li><strong>생물학적 지표 (BI):</strong> Geobacillus stearothermophilus 포자 — 주 1회. BI 양성 시 해당 load 전체 격리 + 원인 조사</li>
+    </ul>
+
+    <h3>HLD 원칙</h3>
+    <ul>
+      <li>HLD 정의: 세균 아포 제외 모든 미생물 사멸</li>
+      <li>HPV, CRE, <strong>C. auris에 효과적</strong> (C. auris는 LLD로 제거 불가)</li>
+      <li>HLD 후 배양검사: <strong>근거 없음</strong> — 과정 검증(MEC 확인·접촉시간·온도)이 표준</li>
+      <li>최종 헹굼: RO수 또는 멸균수 사용</li>
+    </ul>
+
+    <div class="pbox">
+      <div class="pbox-lbl">🔁 구조적 패턴</div>
+      MIFU 준수 의무 + 제조사 답변 부재. 3D 프린팅 기기 확산 (FDA 승인 없어 MIFU 없음 → 재처리 기준 충족 불가). IUSS 남용 — 모두 "규정은 있으나 이행 수단 없음" 패턴의 반복.
+    </div>
+
+    <div class="nbox">
+      <div class="nbox-lbl">☢ 핵의학 연관</div>
+      핫셀 = ISO 5 + 방사선 차폐 → 무균 조작 원칙 동일 적용. 단, 방사선 차폐에 집중하다 청소 → 소독 순서, 유기물 제거 원칙이 소홀해질 수 있음.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-8 ── -->
+<div class="card" id="s1-8">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">8</div>
+    <div class="card-info">
+      <div class="card-title">국내 환경소독제 관련 규제 (K-BPR)</div>
+      <div class="card-src">감염관리학회 강의</div>
+      <div class="tags">
+        <span class="tag t-reg">규제</span>
+        <span class="tag t-env">환경위생</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">국내 의료기관 소독제는 용도에 따라 서로 다른 법체계로 관리된다. 단일한 "의료기관 환경소독제" 기준이 없고 인체용(식약처)과 환경·표면용(기후에너지환경부)으로 이원화 — 현장 실무자의 법령 해석 부담이 매우 크다.</div>
+
+    <h3>용도별 법체계 분리</h3>
+    <div class="tw"><table>
+      <thead><tr><th>용도</th><th>법체계</th><th>관할 기관</th></tr></thead>
+      <tbody>
+        <tr><td>손 소독·위생</td><td>약사법 (의약외품)</td><td>식약처</td></tr>
+        <tr><td>의료기기 소독·멸균</td><td>의료기기법</td><td>식약처</td></tr>
+        <tr><td><strong>환경 표면 소독</strong></td><td><strong>화학제품안전법 (K-BPR)</strong></td><td><strong>기후에너지환경부</strong></td></tr>
+        <tr><td>방역용 소독</td><td>감염병예방법</td><td>질병관리청</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>K-BPR 탄생 배경 — 옥시 사태</h3>
+    <ul>
+      <li>가습기 살균제(PHMG, PGH): 표면 소독 성분을 흡입 경로로 노출 → 폐섬유화·사망</li>
+      <li>규제 공백 → 사후 입법 패턴의 전형</li>
+      <li>2019년 K-BPR 시행: 살생물물질 승인 → 살생물제품 승인 2단계 사전 평가 의무화</li>
+    </ul>
+
+    <h3>현장의 구조적 문제</h3>
+    <ul>
+      <li><strong>승인 균종 지정제의 한계:</strong> 제품마다 승인 균종이 다름. C. auris 등 의료 현장 특수 병원체가 승인 목록에 없는 경우 多. 제조사에 확인해도 검증 비용 문제로 답변 불가.</li>
+      <li><strong>한시적 사용 허용:</strong> K-BPR 전환기 수천 개 제품 재심사 → 한시적 사용 = 책임 소재 불명확이라는 회색지대</li>
+    </ul>
+
+    <div class="pbox">
+      <div class="pbox-lbl">🔁 구조적 패턴</div>
+      시장 선행 → 규제 후행 → 사고 → 사후 입법. 원자력과의 대조: 원자력은 시장 이전에 규제 선설계 → 상대적으로 체계적. 오전 MIFU 강의와 동일한 패턴: 현장 실무자에게 공백이 전가됨.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-9 ── -->
+<div class="card" id="s1-9">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">9</div>
+    <div class="card-info">
+      <div class="card-title">환경·기구 소독제 선택과 적용</div>
+      <div class="card-src">감염관리학회 강의 (William A. Rutala 방법론 기반)</div>
+      <div class="tags">
+        <span class="tag t-env">환경위생</span>
+        <span class="tag t-gl">임상지침</span>
+        <span class="tag t-amr">항균제내성</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">소독제 선택은 단가 비교가 아니라 살균범위·안전성·재질 호환성·경제성을 체계적으로 평가하는 다인자 의사결정. Rutala Scoring으로 기관 상황에 맞게 가중치를 부여해 선택.</div>
+
+    <h3>주요 소독제 계열 비교</h3>
+    <div class="tw"><table>
+      <thead><tr><th>계열</th><th>살균범위</th><th>장점</th><th>한계</th></tr></thead>
+      <tbody>
+        <tr><td><strong>4급 암모늄 (QAC)</strong></td><td>세균·일부 바이러스</td><td>안전·저독성·저비용</td><td><strong style="color:#dc2626">C. auris 내성</strong>, 아포 효과 없음</td></tr>
+        <tr><td><strong>차아염소산나트륨 (염소계)</strong></td><td>세균·진균·바이러스·아포·C. auris</td><td>광범위, 저렴, 근거 풍부</td><td>부식성, 유기물에 효과 감소, 냄새</td></tr>
+        <tr><td><strong>알코올</strong></td><td>세균·바이러스·진균</td><td>빠른 효과, 잔류 없음</td><td>아포 효과 없음, 인화성, 넓은 표면 부적합</td></tr>
+        <tr><td><strong>Improved H₂O₂</strong></td><td>광범위, C. auris 포함</td><td>환경 분해, 잔류 없음</td><td>비용, 일부 재질 부식</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>C. auris 특이사항</h3>
+    <div class="wbox">
+      <div class="wbox-lbl">⚠ 중요</div>
+      C. auris는 QAC(4급 암모늄)에 내성 — 세포벽 두께, biofilm 형성. 환경 표면 수 주~수개월 생존. <strong>효과 있는 소독제: 차아염소산나트륨, Improved H₂O₂, Sporicidal 계열.</strong> EPA List P: C. auris 효능 검증 제품 목록 — K-BPR 승인 균종 공백의 현실적 대안.
+    </div>
+
+    <h3>소독 적용 금기 원칙</h3>
+    <div class="tw"><table>
+      <thead><tr><th>금기</th><th>이유</th><th>올바른 방법</th></tr></thead>
+      <tbody>
+        <tr><td><strong>분무소독 (Spray)</strong></td><td>접촉시간 미달(증발 빠름), 표면 도달 불균일, 에어로졸화 → 직원 흡입 위험</td><td>닦기(wiping) — 기계적 마찰 + 화학적 소독 동시</td></tr>
+        <tr><td><strong>넓은 표면 알코올</strong></td><td>빠른 증발로 접촉시간 미달, 인화성, 아포·C. auris 효과 제한</td><td>QAC 또는 염소계로 교체</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>재질 호환성</h3>
+    <div class="tw"><table>
+      <thead><tr><th>재질</th><th>주의 소독제</th></tr></thead>
+      <tbody>
+        <tr><td>스테인리스강</td><td>고농도 염소계 장시간 노출</td></tr>
+        <tr><td>실리콘·고무</td><td>알코올 반복 (팽윤·균열)</td></tr>
+        <tr><td>폴리카보네이트</td><td>알코올 (균열)</td></tr>
+        <tr><td>내시경 코팅</td><td>MIFU 외 소독제</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ibox">
+      <div class="ibox-lbl">경제성 관점</div>
+      총비용 = 단가 + 희석 인건비 + PPE + 기기 손상 교체 + 감염 관련 비용. 저가 QAC → C. auris 잔존 → 집단감염 → 막대한 총비용 가능.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 1-10 ── -->
+<div class="card" id="s1-10">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">10</div>
+    <div class="card-info">
+      <div class="card-title">카바페넴내성균(CPE/CRE) 역학 및 감염관리</div>
+      <div class="card-src">감염관리학회 야간 세션</div>
+      <div class="tags">
+        <span class="tag t-amr">항균제내성</span>
+        <span class="tag t-epi">역학</span>
+        <span class="tag t-gl">임상지침</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">국내 CRE 신고건수 2018→2024년 225% 증가. KPC 토착화, NDM·OXA-181 유입 증가, 멀티카바페네메이즈 균주 동정이 핵심 현안. 요양병원이 구조적 reservoir로 작동하나 감염관리 인프라는 2024년 10월에야 수가 신설 시작.</div>
+
+    <h3>용어 체계</h3>
+    <div class="tw"><table>
+      <thead><tr><th>용어</th><th>정의</th><th>관계</th></tr></thead>
+      <tbody>
+        <tr><td>CRE</td><td>Carbapenem-Resistant Enterobacterales</td><td>표현형 기준</td></tr>
+        <tr><td>CPE</td><td>Carbapenemase-Producing Enterobacterales</td><td>CRE ⊃ CPE (유전자 확인)</td></tr>
+        <tr><td>CRAB</td><td>Carbapenem-Resistant Acinetobacter baumannii</td><td></td></tr>
+        <tr><td>CRPA</td><td>Carbapenem-Resistant Pseudomonas aeruginosa</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p>CPE가 더 중요한 이유: <strong>플라스미드 수평전파</strong>로 종(species) 경계를 넘어 내성 유전자 전파 가능.</p>
+
+    <h3>카바페네메이즈 종류</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Ambler Class</th><th>대표 효소</th><th>특징</th><th>분포</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>KPC</td><td>세린 기반. 아비박탐 계열 효과 있음</td><td>미주, <strong>한국 토착화</strong></td></tr>
+        <tr><td>B (MBL)</td><td>NDM, VIM, IMP</td><td>아연 의존성. <strong>아비박탐 무효</strong></td><td>인도(NDM), 유럽(VIM), 일본(IMP)</td></tr>
+        <tr><td>D</td><td>OXA-48/181/232/244/23</td><td>세린 기반</td><td>중동(OXA-48), 인도(OXA-181), CRAB(OXA-23)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="wbox">
+      <div class="wbox-lbl">⚠ 국내 최신 현안</div>
+      <strong>멀티카바페네메이즈:</strong> NDM-5+OXA-181, NDM-1+OXA-232 조합 국내 106케이스 동정. Class B + Class D 조합 → 세프타지딤-아비박탐도 무력화 → 치료 옵션 사실상 소진.
+    </div>
+
+    <h3>국내·글로벌 역학</h3>
+    <div class="tw"><table>
+      <thead><tr><th>지표</th><th>현황</th></tr></thead>
+      <tbody>
+        <tr><td>국내 CRE 신고건수</td><td>2018 대비 2024년 <strong>225% 증가</strong></td></tr>
+        <tr><td>KPC</td><td>한국 <strong>토착화(endemic)</strong> 국가</td></tr>
+        <tr><td>NDM</td><td>국내 증가 추세</td></tr>
+        <tr><td>미국 CP-CRE</td><td>2019→2023년 69% 증가, NDM-CRE 461% 증가</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>CPE 진단 알고리즘</h3>
+    <div class="flow">발색 배지 스크리닝 (대량·능동감시)
+      ↓ 양성
+mCIM+eCIM → 카바페네메이즈 유무·MBL 여부
+      ↓ 양성
+Multiplex PCR → 유전자형 확정
+      ↓ 아웃브레이크
+WGS → 전파 경로 역학조사</div>
+
+    <h3>능동감시 (Active Surveillance)</h3>
+    <ul>
+      <li>방법: 직장 도말(rectal swab)</li>
+      <li>대상: 입원 시 + ICU 주 1회 반복</li>
+      <li>CPE 보균자 대부분 무증상 → 수동감시만으론 이미 전파 후 발견</li>
+      <li><strong>여행력 스크리닝 트리거:</strong> 최근 12개월 내 해외 의료기관 입원 24시간 이상 / 인도·동남아·중동 여행 / 해외 혈액투석·침습적 시술</li>
+    </ul>
+
+    <h3>요양병원 구조적 문제</h3>
+    <div class="pbox">
+      <div class="pbox-lbl">🔁 구조적 패턴</div>
+      LTCF CRE 유병률 &gt; 급성기 병원. 급성기 ↔ 요양병원 환자 이동이 내성균 교환 허브. 카바페넴 사용 금지도 불가(치료 수단 소멸), 허용도 불가(내성균 온상) → 이행 수단 없는 규제의 극단 사례. 2024년 10월에야 요양병원 감염예방관리료 수가 신설 — 내성균 225% 증가 이후 최소 기준 시작.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     DAY 2
+════════════════════════════════ -->
+<div class="day-hdr">
+  <span class="day-badge d2-bg">Day 2</span>
+  <span class="day-ttl">2026년 5월 29일</span>
+  <span class="day-dt">3세션</span>
+</div>
+
+<!-- ── Session 2-1 ── -->
+<div class="card" id="s2-1">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">1</div>
+    <div class="card-info">
+      <div class="card-title">병원 및 요양시설에서 MDRO 감시와 확산 차단 전략</div>
+      <div class="card-src">감염관리학회 강의 / ECDC CRE Guidance 2017, ECDC Risk Assessment 2025</div>
+      <div class="tags">
+        <span class="tag t-amr">항균제내성</span>
+        <span class="tag t-epi">역학</span>
+        <span class="tag t-gl">임상지침</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">MDRO 감시 체계와 확산 차단의 3대 전략(손위생·접촉주의·격리). ECDC 5W1H 프레임으로 CRE 선별검사를 구조화. 사후대응 중심의 현행 체계로는 확산 차단에 구조적 한계가 존재함.</div>
+
+    <h3>감시 체계</h3>
+    <div class="tw"><table>
+      <thead><tr><th>구분</th><th>대상</th></tr></thead>
+      <tbody>
+        <tr><td>표본감시</td><td>MRSA, VRE, MRPA, MRAB, Candida auris</td></tr>
+        <tr><td>전수감시 (2급 법정감염병)</td><td><strong>CRE</strong></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>ECDC 5W1H — CRE 선별검사 구조화</h3>
+    <div class="ibox">
+      <div class="ibox-lbl">참고</div>
+      강의에서 "WHO"는 세계보건기구가 아닌 <strong>"누구를 검사할 것인가"</strong>를 뜻함.
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>질문</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><strong>WHAT</strong></td><td>CRE: 직장 스왑 + 감염·집락 의심 부위 배양 / MRSA: 비강 스왑 / VRE: 직장·항문 주위 스왑</td></tr>
+        <tr><td><strong>WHY</strong></td><td>보균자는 증상 없이 전파. 전파 발생 전 사전 식별 → 격리 조치 적시 적용</td></tr>
+        <tr><td><strong>WHEN</strong></td><td>입원 당일 즉시 (at-risk 환자) / 유행 발생 시 접촉자 전수 / 시설 간 이송 전</td></tr>
+        <tr><td><strong>WHO</strong></td><td>① 최근 12개월 내 의료기관 야간 입원력 ② 투석·항암화학요법 ③ 기왕 CRE 보균 이력 ④ 기지 CRE 보균자와 역학적 접촉</td></tr>
+        <tr><td><strong>HOW</strong></td><td>직장 스왑 → 전문 배지 접종. 표준화된 검사실 프로토콜. WHO GLASS·ECDC EPIS 연계</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>확인된 CRE 후속 조치 (ECDC)</h3>
+    <ul>
+      <li>1인실 (en suite 화장실 포함) 또는 코호트 격리</li>
+      <li>접촉주의: 모든 직접 접촉·환경 접촉 시 장갑+가운</li>
+      <li>전담 장비 사용</li>
+      <li>시설 간 이송 시 수용 기관에 CRE 보균 정보 <strong>의무 전달</strong></li>
+    </ul>
+
+    <div class="fleeting-note">
+      <div class="fl-lbl">📝 현장 메모 (Fleeting Note)</div>
+      우리 병원에서 MDRO 확산 차단의 3대 핵심 전략(손위생·접촉주의·격리)이 모두 제대로 이행되지 않고 있음. 구조적 원인: <strong>격리실 부족</strong>. CRE 환자에 대한 코호트 격리 전략 적용 가능 여부 및 적용 기준 확인 필요.
+    </div>
+
+    <h3>윤리적 고려사항</h3>
+    <div class="ibox">
+      <div class="ibox-lbl">PPE 환경 부담 (Environmental Burden of PPE)</div>
+      접촉격리 시 환자 접촉마다 1회용 가운·장갑 교체 → 연간 506톤 플라스틱 폐기물, 173만 kg CO₂ 발생 (LA County 연구, MRSA+VRE 기준). MRSA/VRE 풍토화 기관에서 접촉격리 완화를 지지하는 논거 중 하나로 사용됨.
+    </div>
+
+    <h3>현재 한계 및 2026 대응</h3>
+    <ul>
+      <li>Decolonization 전략: 현재 표준화된 방안 부재</li>
+      <li>사후대응 중심의 현행 체계로는 확산 차단에 구조적 한계</li>
+      <li><strong>의료관련감염병 관리지침(2026):</strong> CRE 선별검사 신설</li>
+    </ul>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 2-2 ── -->
+<div class="card" id="s2-2">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">2</div>
+    <div class="card-info">
+      <div class="card-title">MDRO 환자 관리 및 다학제 팀 기반 감염관리 강화 방안</div>
+      <div class="card-src">감염관리학회 강의 / Geng 2025, Pronovost 2006 외</div>
+      <div class="tags">
+        <span class="tag t-amr">항균제내성</span>
+        <span class="tag t-org">조직문화</span>
+        <span class="tag t-gl">임상지침</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="summary">균종별로 최적 전략이 다르다는 것이 이 세션의 핵심 메시지. Geng 2025 NMA가 97편 연구를 메타분석해 균종별 최적 bundle을 제시했다.</div>
+
+    <h3>균종별 최적 전략 (Geng 2025 NMA)</h3>
+    <div class="tw"><table>
+      <thead><tr><th>대상</th><th>최적 전략</th><th>효과</th></tr></thead>
+      <tbody>
+        <tr><td>MDRO 전반 — 획득 예방</td><td>SP + CP + CHG</td><td>RR 0.38</td></tr>
+        <tr><td>MDRO 전반 — 감염 예방</td><td>SP + CP + ENV</td><td>RR 0.04</td></tr>
+        <tr><td>CRE</td><td>SP + CP + DCL</td><td></td></tr>
+        <tr><td>MRSA</td><td>SP + CP + ASP</td><td></td></tr>
+        <tr><td>MDR-AB / MDR-PA</td><td>SP + CP + ENV</td><td></td></tr>
+        <tr><td>ICU</td><td>CP + CHG 중심</td><td></td></tr>
+        <tr><td>Non-ICU (일반병동)</td><td>SP + CP + ASP</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p><small>SP=표준주의, CP=접촉주의, CHG=클로르헥시딘 목욕, ENV=환경청소, ASP=항생제 스튜어드십, DCL=탈군집화</small></p>
+    <div class="ibox">
+      <div class="ibox-lbl">★ 핵심 포인트</div>
+      <strong>Bundle을 획일 적용하면 안 된다.</strong> 균종별로 최적 전략이 다름 → "표준 bundle"이라는 개념 자체에 의문.
+    </div>
+
+    <h3>주요 근거 연구 요약</h3>
+    <div class="tw"><table>
+      <thead><tr><th>연구</th><th>설계</th><th>핵심 결과</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Geng 2025 NMA</strong><br><small>Infection, PMC12460372</small></td><td>97편 (RCT 19 + non-RCT 78)</td><td>MDRO 획득 최적 = SP+CP+CHG (RR 0.38), 감염 최적 = SP+CP+ENV (RR 0.04)</td></tr>
+        <tr><td><strong>Pronovost 2006</strong><br><small>NEJM 2006;355:2725</small></td><td>미시간 108개 ICU</td><td>CLABSI 번들로 중심정맥관 감염 급감. 월별·분기별 데이터 피드백 → 실시간 감염 대시보드 개념의 선구</td></tr>
+        <tr><td><strong>Sadeq 2021</strong><br><small>PMC8614643, UAE</small></td><td>3,000명, 3단계 escalation</td><td>재원기간·재입원율·사망률 유의미하게 감소</td></tr>
+        <tr><td><strong>Ding & Gao 2025</strong><br><small>PMC12622739, Beijing</small></td><td>3차 병원, 주 2회 다학제 회진</td><td>MDRO 검출률 60.1→52.5%</td></tr>
+        <tr><td><strong>Zou 2026</strong><br><small>PMC13000796, Shanghai</small></td><td>130명, 보호자 포함 번들</td><td>MDR 감염 3.07% vs 15.38%, 사망 3.08% vs 12.31%</td></tr>
+        <tr><td><strong>REACH Trial</strong><br><small>PMC4806497, 호주 11개 병원</small></td><td>Stepped-wedge RCT</td><td>교육·기법·제품·감사·소통 5요소 번들 → SAB·CDI·VRE 감소</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>실시간 감염 대시보드</h3>
+    <p>Pronovost 2006의 데이터 피드백 원칙에서 발전. 다학제 팀 간 정보 공유·즉각 대응의 인프라 역할. 일부 병원에서 감염 관련 지표를 실시간으로 공유하는 대시보드 운영 중.</p>
+
+  </div>
+  </div>
+</div>
+
+<!-- ── Session 2-3 ── -->
+<div class="card" id="s2-3">
+  <div class="card-hdr" onclick="toggle(this)">
+    <div class="card-num">3</div>
+    <div class="card-info">
+      <div class="card-title">항균제 내성 유전자 검사의 감염관리 활용</div>
+      <div class="card-src">감염관리학회 강의 (현장 메모)</div>
+      <div class="tags">
+        <span class="tag t-amr">항균제내성</span>
+        <span class="tag t-epi">역학</span>
+      </div>
+    </div>
+    <div class="chev">▼</div>
+  </div>
+  <div class="card-body">
+  <div class="card-content">
+
+    <div class="fleeting-note">
+      <div class="fl-lbl">📝 현장 메모 — 강의를 따라가지 못한 부분 포함. 추후 보강 필요.</div>
+    </div>
+
+    <div class="summary">감염관리 측면에서 유전자 검사를 지표로 삼아 양성 시 우선 격리, 치료적 측면에서는 배양 결과에 따라 항균제 조정. Syndromic panel은 유용하지만 해석에 주의가 필요하다.</div>
+
+    <h3>신속진단검사 비교</h3>
+    <div class="tw"><table>
+      <thead><tr><th>구분</th><th>정확도</th><th>특이사항</th></tr></thead>
+      <tbody>
+        <tr><td>신속항원검사</td><td>낮음</td><td>빠르지만 위양성/위음성 많음</td></tr>
+        <tr><td>신속분자검사 (PCR)</td><td>높음</td><td>정확하지만 검사 중 다른 검체 처리 불가 (처리량 제한)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Syndromic Panel</h3>
+    <ul>
+      <li>한 번의 검사로 20개 이상 타겟 동시 검출 (FilmArray 등)</li>
+      <li>Respiratory, Blood culture, GI, Meningitis, Pneumonia, Joint infection에서 사용</li>
+      <li>병원체 외 <strong>항생제 내성 유전자</strong>도 타겟으로 포함</li>
+      <li>감염관리: 유전자 검사 양성 → 우선 격리 / 치료: 배양 결과에 따라 항균제 조정</li>
+    </ul>
+
+    <h3>Pneumonia Panel — 해석 주의</h3>
+    <div class="wbox">
+      <div class="wbox-lbl">⚠ 주의</div>
+      <ul>
+        <li>검출되는 타겟이 다수인 경우가 많아 원인 병원체 감별 어려움</li>
+        <li>배양 결과와 일치도가 상대적으로 낮음</li>
+        <li>배양 음성 시 항생제 치료 유지 여부 결정 어려움</li>
+        <li><strong>PCR 양성이 반드시 폐렴 원인균은 아님</strong></li>
+      </ul>
+    </div>
+
+    <div class="ibox">
+      <div class="ibox-lbl">★ 메타 Insight (현장에서 포착)</div>
+      진단검사의학과는 위양성/위음성에 대해 계속해서 고민해야 하는 분야. 위양성/위음성 결과를 "한계로 결론"내지 않고 임상적 의견을 제시하는 것에서 전문성이 판가름난다. — 이는 핵의학 판독에도 동일하게 적용되는 원칙.
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- Spacer -->
+<div style="height:40px"></div>
+
+</main>
+</div>
+
+<script>
+// ── Toggle card ──
+function toggle(hdr) {
+  const card = hdr.closest('.card');
+  card.classList.toggle('open');
+}
+
+// ── Sidebar links ──
+document.querySelectorAll('.sb-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    target.classList.add('open');
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    // Close sidebar on mobile
+    if (window.innerWidth <= 768) {
+      document.getElementById('sb').classList.remove('open');
+      document.getElementById('overlay').classList.remove('on');
+    }
+  });
+});
+
+// ── Active sidebar item via IntersectionObserver ──
+const sections = document.querySelectorAll('.card[id]');
+const sbLinks = document.querySelectorAll('.sb-link');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      sbLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-52px 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// ── Hamburger ──
+const hamBtn = document.getElementById('hamBtn');
+const sb = document.getElementById('sb');
+const overlay = document.getElementById('overlay');
+hamBtn.addEventListener('click', () => {
+  sb.classList.toggle('open');
+  overlay.classList.toggle('on');
+});
+overlay.addEventListener('click', () => {
+  sb.classList.remove('open');
+  overlay.classList.remove('on');
+});
+
+// ── Search ──
+const searchInput = document.getElementById('searchInput');
+const searchCnt = document.getElementById('searchCnt');
+
+let searchTimeout;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(doSearch, 250);
+});
+
+function doSearch() {
+  // Remove previous marks
+  document.querySelectorAll('mark.sh').forEach(m => {
+    const parent = m.parentNode;
+    parent.replaceChild(document.createTextNode(m.textContent), m);
+    parent.normalize();
+  });
+
+  const q = searchInput.value.trim();
+  if (q.length < 2) { searchCnt.textContent = ''; return; }
+
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  let count = 0;
+  let firstMark = null;
+
+  function highlightNode(node) {
+    if (node.nodeType === 3) {
+      const text = node.textContent;
+      if (re.test(text)) {
+        re.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let last = 0, m;
+        while ((m = re.exec(text)) !== null) {
+          frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          const mark = document.createElement('mark');
+          mark.className = 'sh';
+          mark.textContent = m[0];
+          frag.appendChild(mark);
+          if (!firstMark) firstMark = mark;
+          count++;
+          last = m.index + m[0].length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+      re.lastIndex = 0;
+    } else if (node.nodeType === 1 && !['SCRIPT','STYLE','INPUT'].includes(node.tagName)) {
+      [...node.childNodes].forEach(highlightNode);
+    }
+  }
+
+  document.querySelectorAll('.card-content').forEach(highlightNode);
+
+  // Open cards with matches
+  document.querySelectorAll('.card').forEach(card => {
+    if (card.querySelector('mark.sh')) card.classList.add('open');
+  });
+
+  if (count > 0) {
+    searchCnt.textContent = count + '건';
+    if (firstMark) firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else {
+    searchCnt.textContent = '없음';
+  }
+}
+
+// Open first card of each day by default
+document.getElementById('s1-1').classList.add('open');
+document.getElementById('s2-1').classList.add('open');
+</script>
+</body>
+</html>
