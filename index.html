@@ -1150,10 +1150,6 @@ WGS → 전파 경로 역학조사</div>
   <div class="card-body">
   <div class="card-content">
 
-    <div class="fleeting-note">
-      <div class="fl-lbl">📝 현장 메모 — 강의를 따라가지 못한 부분 포함. 추후 보강 필요.</div>
-    </div>
-
     <div class="summary">감염관리 측면에서 유전자 검사를 지표로 삼아 양성 시 우선 격리, 치료적 측면에서는 배양 결과에 따라 항균제 조정. Syndromic panel은 유용하지만 해석에 주의가 필요하다.</div>
 
     <h3>신속진단검사 비교</h3>
@@ -1162,27 +1158,71 @@ WGS → 전파 경로 역학조사</div>
       <tbody>
         <tr><td>신속항원검사</td><td>낮음</td><td>빠르지만 위양성/위음성 많음</td></tr>
         <tr><td>신속분자검사 (PCR)</td><td>높음</td><td>정확하지만 검사 중 다른 검체 처리 불가 (처리량 제한)</td></tr>
+        <tr><td><strong>Syndromic Panel</strong></td><td>높음</td><td>수십 개 타겟 동시 검출. ~1시간. 내성 유전자 포함</td></tr>
       </tbody>
     </table></div>
 
-    <h3>Syndromic Panel</h3>
-    <ul>
-      <li>한 번의 검사로 20개 이상 타겟 동시 검출 (FilmArray 등)</li>
-      <li>Respiratory, Blood culture, GI, Meningitis, Pneumonia, Joint infection에서 사용</li>
-      <li>병원체 외 <strong>항생제 내성 유전자</strong>도 타겟으로 포함</li>
-      <li>감염관리: 유전자 검사 양성 → 우선 격리 / 치료: 배양 결과에 따라 항균제 조정</li>
-    </ul>
+    <h3>FilmArray란</h3>
+    <p>BioFire(bioMérieux 계열)의 Syndromic Panel 장비 브랜드. 파우치에 검체 삽입 → 자동 PCR → ~1시간 결과. 국내외 가장 널리 사용되는 플랫폼.</p>
+    <div class="tw"><table>
+      <thead><tr><th>패널</th><th>검체</th><th>타겟 수</th><th>특이사항</th></tr></thead>
+      <tbody>
+        <tr><td>Respiratory Panel (RP2.1)</td><td>비인두도말</td><td>22개</td><td>상기도 바이러스·세균</td></tr>
+        <tr><td><strong>Pneumonia Panel (PN)</strong></td><td>BAL, 객담</td><td><strong>33개</strong></td><td>반정량 결과, 내성마커 7개</td></tr>
+        <tr><td><strong>BCID2</strong> (Blood Culture ID 2)</td><td>양성 혈액배양병</td><td><strong>43개</strong></td><td>내성마커 10개, ~70분</td></tr>
+        <tr><td>GI Panel</td><td>대변</td><td>22개</td><td>장관감염</td></tr>
+        <tr><td>ME Panel</td><td>뇌척수액</td><td>14개</td><td>뇌수막염·뇌염</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>BCID2 내성 마커 10개</h3>
+    <p>혈액배양 양성 시 ~70분 만에 균종 + 내성 유전자 동시 확인.</p>
+    <div class="tw"><table>
+      <thead><tr><th>마커</th><th>의미</th><th>임상 적용</th></tr></thead>
+      <tbody>
+        <tr><td>mecA/C</td><td>Methicillin 내성 → MRSA</td><td>vancomycin 필요 여부</td></tr>
+        <tr><td>vanA/B</td><td>Vancomycin 내성 → VRE</td><td>daptomycin/linezolid 전환</td></tr>
+        <tr><td>KPC, NDM, OXA-48-like, IMP, VIM</td><td>Carbapenem 내성</td><td>carbapenem 이외 치료 필요</td></tr>
+        <tr><td>CTX-M</td><td>ESBL (3세대 cephalosporin 내성)</td><td></td></tr>
+        <tr><td>mcr-1</td><td>Colistin 내성</td><td></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>내성 마커 음성 시 → 항생제 De-escalation</h3>
+    <div class="ibox">
+      <div class="ibox-lbl">💡 핵심 원리 (NPV 기반)</div>
+      <p>내성 마커 <strong>음성</strong> = 해당 내성 기전 없음 → 광범위 항생제 불필요 → <strong>좁은 범위로 de-escalation 가능</strong></p>
+      <ul>
+        <li>mecA 음성 → MRSA 없음 → vancomycin 중단 가능</li>
+        <li>vanA/B 음성 → VRE 없음 → 일반 항생제 유지 가능</li>
+        <li>KPC/NDM/OXA-48 음성 → CRE 없음 → carbapenem 조기 중단 고려</li>
+      </ul>
+    </div>
+    <div class="wbox">
+      <div class="wbox-lbl">⚠ 제한 — 단일 유전자 내성 균에만 유효</div>
+      <p><strong>Pseudomonas aeruginosa, Acinetobacter</strong> 등 비발효 그람음성균은 내성 기전이 다중·복합적 → 마커 음성이어도 표현형 내성 가능 → de-escalation 시 별도 판단 필요.</p>
+    </div>
 
     <h3>Pneumonia Panel — 해석 주의</h3>
     <div class="wbox">
-      <div class="wbox-lbl">⚠ 주의</div>
+      <div class="wbox-lbl">⚠ PCR-배양 불일치 원인</div>
       <ul>
-        <li>검출되는 타겟이 다수인 경우가 많아 원인 병원체 감별 어려움</li>
-        <li>배양 결과와 일치도가 상대적으로 낮음</li>
-        <li>배양 음성 시 항생제 치료 유지 여부 결정 어려움</li>
-        <li><strong>PCR 양성이 반드시 폐렴 원인균은 아님</strong></li>
+        <li><strong>균 부하 의존</strong>: 10⁷ copies/mL 이상에서 배양 일치도 76.9%, 10⁴⁻⁶에서는 단 8.6%</li>
+        <li><strong>항생제 투여 후 검체</strong>: 항생제 사용 전 27% 불일치 → 사용 후 53%로 증가 (균 사멸 후 DNA 잔존)</li>
+        <li><strong>집락균 검출</strong>: PCR은 감염 원인균과 단순 집락균 구별 불가</li>
+        <li><strong>위양성</strong>: seasonal coronavirus 위양성 사례 보고 (비특이적 증폭, 2024)</li>
       </ul>
+      <p>→ <strong>PCR 양성 ≠ 폐렴 원인균.</strong> 반정량 결과(copies/mL) + 임상 소견을 반드시 함께 판단.</p>
     </div>
+
+    <h3>감염관리 vs 치료에서의 역할 분리</h3>
+    <div class="tw"><table>
+      <thead><tr><th>측면</th><th>기준 검사</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td><strong>감염관리 (격리 결정)</strong></td><td>PCR 결과 우선</td><td>빠른 결과, 내성 유전자 선제 감지</td></tr>
+        <tr><td><strong>치료 (항생제 조정)</strong></td><td>배양 + 감수성 검사 기다림</td><td>표현형 내성이 실제 치료 기준</td></tr>
+      </tbody>
+    </table></div>
 
     <div class="ibox">
       <div class="ibox-lbl">★ 메타 Insight (현장에서 포착)</div>
